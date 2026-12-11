@@ -1,0 +1,28 @@
+# Environment variables (never commit real API keys)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments and bytecode
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite database files
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+*.db
+
+# Test artifacts and logs
+tests/accuracy_report.json
+*.log
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

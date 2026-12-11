@@ -1,0 +1,21 @@
+ticket_text,expected_category,expected_priority,expected_sentiment,expected_assigned_team
+"Someone made an unauthorized $1,200 purchase on my account from overseas and changed my recovery email. Lock my account immediately!",Account,P1,Angry,Account & Security
+"My fast-food order was charged twice on my debit card and the second charge is still pending. Please fix this duplicate billing right away.",Billing,P2,Frustrated,Billing & Finance
+"It has been 12 days since my returned laptop reached your warehouse and I still have not received my $950 refund.",Refund,P2,Frustrated,Billing & Finance
+"My UPI payment failed during checkout with an error message, yet ₹4,800 was deducted from my bank account.",Payment,P2,Angry,Billing & Finance
+"My lunch delivery is over an hour late and the courier is stuck two miles away without responding to calls.",Delivery,P2,Frustrated,Logistics & Fulfillment
+"The coffee maker I unboxed today has a cracked water tank and leaks water all over my kitchen counter.",Product Issue,P2,Angry,Product Quality & Returns
+"Your mobile app crashes immediately every time I tap the Checkout button on Android 14.",Technical Support,P2,Frustrated,Technical Engineering
+"Thank you so much! Your drive-thru team caught my missing drink before I pulled away and threw in extra cookies.",Other,P4,Positive,General Support
+"Could you send me a PDF copy of my October subscription invoice for my tax records?",Billing,P3,Neutral,Billing & Finance
+"I would like to check the status of the refund I requested yesterday for an item I cancelled before shipping.",Refund,P3,Neutral,Billing & Finance
+"My credit card keeps getting declined at your payment screen even though my bank says the card is active.",Payment,P2,Frustrated,Billing & Finance
+"My burger and fries arrived completely cold and missing the drink I paid for.",Delivery,P2,Frustrated,Logistics & Fulfillment
+"I ordered a gluten-free meal because of a severe peanut and wheat allergy, and you delivered regular breaded chicken. This is dangerous!",Product Issue,P1,Angry,Product Quality & Returns
+"I cannot log into my account because two-factor SMS verification codes are not arriving at all.",Account,P2,Frustrated,Account & Security
+"Our production API integration is returning HTTP 500 Internal Server Error for every customer checkout request right now!",Technical Support,P1,Angry,Technical Engineering
+"It would be helpful if your app let users filter past orders by month. Just a friendly suggestion for future updates.",Other,P4,Positive,General Support
+"Why was I billed $49.99 for an annual renewal when I downgraded to the free plan last month?",Billing,P2,Frustrated,Billing & Finance
+"My package tracking says Delivered at Front Door, but nothing is outside and none of my neighbors have it.",Delivery,P2,Frustrated,Logistics & Fulfillment
+"The wireless mouse I received yesterday has a broken scroll wheel straight out of the sealed box.",Product Issue,P2,Frustrated,Product Quality & Returns
+"Can you tell me how to update my notification preferences in account settings?",Account,P4,Neutral,Account & Security

@@ -1,0 +1,501 @@
+{
+  "measured_at": "2026-12-11T07:55:51.766Z",
+  "model": "gemini-3.5-flash-lite",
+  "total_tickets": 20,
+  "failed_predictions": 0,
+  "correct_counts": {
+    "category": 18,
+    "priority": 18,
+    "sentiment": 19,
+    "assigned_team": 18
+  },
+  "accuracy_percent": {
+    "category": 90,
+    "priority": 90,
+    "sentiment": 95,
+    "assigned_team": 90
+  },
+  "overall_average_accuracy_percent": 91.25,
+  "results": [
+    {
+      "index": 1,
+      "ticket_text": "Someone made an unauthorized $1,200 purchase on my account from overseas and changed my recovery email. Lock my account immediately!",
+      "expected": {
+        "category": "Account",
+        "priority": "P1",
+        "sentiment": "Angry",
+        "assigned_team": "Account & Security"
+      },
+      "predicted": {
+        "category": "Account",
+        "priority": "P1",
+        "sentiment": "Angry",
+        "assigned_team": "Account & Security"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 2,
+      "ticket_text": "My fast-food order was charged twice on my debit card and the second charge is still pending. Please fix this duplicate billing right away.",
+      "expected": {
+        "category": "Billing",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "predicted": {
+        "category": "Billing",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 3,
+      "ticket_text": "It has been 12 days since my returned laptop reached your warehouse and I still have not received my $950 refund.",
+      "expected": {
+        "category": "Refund",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "predicted": {
+        "category": "Refund",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "index": 4,
+      "ticket_text": "My UPI payment failed during checkout with an error message, yet ₹4,800 was deducted from my bank account.",
+      "expected": {
+        "category": "Payment",
+        "priority": "P2",
+        "sentiment": "Angry",
+        "assigned_team": "Billing & Finance"
+      },
+      "predicted": {
+        "category": "Payment",
+        "priority": "P1",
+        "sentiment": "Angry",
+        "assigned_team": "Billing & Finance"
+      },
+      "matches": {
+        "category": true,
+        "priority": false,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 5,
+      "ticket_text": "My lunch delivery is over an hour late and the courier is stuck two miles away without responding to calls.",
+      "expected": {
+        "category": "Delivery",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Logistics & Fulfillment"
+      },
+      "predicted": {
+        "category": "Delivery",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Logistics & Fulfillment"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 6,
+      "ticket_text": "The coffee maker I unboxed today has a cracked water tank and leaks water all over my kitchen counter.",
+      "expected": {
+        "category": "Product Issue",
+        "priority": "P2",
+        "sentiment": "Angry",
+        "assigned_team": "Product Quality & Returns"
+      },
+      "predicted": {
+        "category": "Product Issue",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Product Quality & Returns"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": false,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 7,
+      "ticket_text": "Your mobile app crashes immediately every time I tap the Checkout button on Android 14.",
+      "expected": {
+        "category": "Technical Support",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Technical Engineering"
+      },
+      "predicted": {
+        "category": "Technical Support",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Technical Engineering"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 8,
+      "ticket_text": "Thank you so much! Your drive-thru team caught my missing drink before I pulled away and threw in extra cookies.",
+      "expected": {
+        "category": "Other",
+        "priority": "P4",
+        "sentiment": "Positive",
+        "assigned_team": "General Support"
+      },
+      "predicted": {
+        "category": "Other",
+        "priority": "P4",
+        "sentiment": "Positive",
+        "assigned_team": "General Support"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 9,
+      "ticket_text": "Could you send me a PDF copy of my October subscription invoice for my tax records?",
+      "expected": {
+        "category": "Billing",
+        "priority": "P3",
+        "sentiment": "Neutral",
+        "assigned_team": "Billing & Finance"
+      },
+      "predicted": {
+        "category": "Billing",
+        "priority": "P4",
+        "sentiment": "Neutral",
+        "assigned_team": "Billing & Finance"
+      },
+      "matches": {
+        "category": true,
+        "priority": false,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 10,
+      "ticket_text": "I would like to check the status of the refund I requested yesterday for an item I cancelled before shipping.",
+      "expected": {
+        "category": "Refund",
+        "priority": "P3",
+        "sentiment": "Neutral",
+        "assigned_team": "Billing & Finance"
+      },
+      "predicted": {
+        "category": "Refund",
+        "priority": "P3",
+        "sentiment": "Neutral",
+        "assigned_team": "Billing & Finance"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 11,
+      "ticket_text": "My credit card keeps getting declined at your payment screen even though my bank says the card is active.",
+      "expected": {
+        "category": "Payment",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "predicted": {
+        "category": "Payment",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 12,
+      "ticket_text": "My burger and fries arrived completely cold and missing the drink I paid for.",
+      "expected": {
+        "category": "Delivery",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Logistics & Fulfillment"
+      },
+      "predicted": {
+        "category": "Delivery",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Logistics & Fulfillment"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 13,
+      "ticket_text": "I ordered a gluten-free meal because of a severe peanut and wheat allergy, and you delivered regular breaded chicken. This is dangerous!",
+      "expected": {
+        "category": "Product Issue",
+        "priority": "P1",
+        "sentiment": "Angry",
+        "assigned_team": "Product Quality & Returns"
+      },
+      "predicted": {
+        "category": "Delivery",
+        "priority": "P1",
+        "sentiment": "Angry",
+        "assigned_team": "Logistics & Fulfillment"
+      },
+      "matches": {
+        "category": false,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": false
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 14,
+      "ticket_text": "I cannot log into my account because two-factor SMS verification codes are not arriving at all.",
+      "expected": {
+        "category": "Account",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Account & Security"
+      },
+      "predicted": {
+        "category": "Account",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Account & Security"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 15,
+      "ticket_text": "Our production API integration is returning HTTP 500 Internal Server Error for every customer checkout request right now!",
+      "expected": {
+        "category": "Technical Support",
+        "priority": "P1",
+        "sentiment": "Angry",
+        "assigned_team": "Technical Engineering"
+      },
+      "predicted": {
+        "category": "Technical Support",
+        "priority": "P1",
+        "sentiment": "Angry",
+        "assigned_team": "Technical Engineering"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "index": 16,
+      "ticket_text": "It would be helpful if your app let users filter past orders by month. Just a friendly suggestion for future updates.",
+      "expected": {
+        "category": "Other",
+        "priority": "P4",
+        "sentiment": "Positive",
+        "assigned_team": "General Support"
+      },
+      "predicted": {
+        "category": "Other",
+        "priority": "P4",
+        "sentiment": "Positive",
+        "assigned_team": "General Support"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 17,
+      "ticket_text": "Why was I billed $49.99 for an annual renewal when I downgraded to the free plan last month?",
+      "expected": {
+        "category": "Billing",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "predicted": {
+        "category": "Billing",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Billing & Finance"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 18,
+      "ticket_text": "My package tracking says Delivered at Front Door, but nothing is outside and none of my neighbors have it.",
+      "expected": {
+        "category": "Delivery",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Logistics & Fulfillment"
+      },
+      "predicted": {
+        "category": "Delivery",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Logistics & Fulfillment"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 19,
+      "ticket_text": "The wireless mouse I received yesterday has a broken scroll wheel straight out of the sealed box.",
+      "expected": {
+        "category": "Product Issue",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Product Quality & Returns"
+      },
+      "predicted": {
+        "category": "Product Issue",
+        "priority": "P2",
+        "sentiment": "Frustrated",
+        "assigned_team": "Product Quality & Returns"
+      },
+      "matches": {
+        "category": true,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": true
+      },
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "index": 20,
+      "ticket_text": "Can you tell me how to update my notification preferences in account settings?",
+      "expected": {
+        "category": "Account",
+        "priority": "P4",
+        "sentiment": "Neutral",
+        "assigned_team": "Account & Security"
+      },
+      "predicted": {
+        "category": "Other",
+        "priority": "P4",
+        "sentiment": "Neutral",
+        "assigned_team": "General Support"
+      },
+      "matches": {
+        "category": false,
+        "priority": true,
+        "sentiment": true,
+        "assigned_team": false
+      },
+      "attempts": 1,
+      "status": "ok"
+    }
+  ]
+}

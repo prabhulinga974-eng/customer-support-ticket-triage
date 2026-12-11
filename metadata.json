@@ -1,0 +1,6 @@
+{
+  "name": "TriageDesk — AI Customer Support Ticket Triage",
+  "description": "AI-powered Customer Support Ticket Triage System with Gemini classification, strict schema validation, SQLite persistence, CSV bulk upload, Chart.js analytics, and 20-ticket accuracy benchmarking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

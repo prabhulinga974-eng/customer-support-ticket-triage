@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriageDesk — AI Customer Support Ticket Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-title">TriageDesk</span>
+        <span class="brand-subtitle">Support Operations</span>
+      </div>
+      <nav class="nav-list">
+        <a href="#triage-section" class="nav-link active">Ticket Intake</a>
+        <a href="#analytics-section" class="nav-link">Analytics</a>
+        <a href="#queue-section" class="nav-link">Ticket Queue</a>
+      </nav>
+      <div class="sidebar-footer">
+        <p class="sidebar-note">Flask + SQLite + Gemini</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">Support Desk / AI Triage Console</div>
+        <button id="refreshBtn" class="btn-secondary" type="button">Refresh Data</button>
+      </header>
+
+      <div id="alertBanner" class="alert hidden" role="status"></div>
+
+      <section class="kpi-grid" aria-label="Ticket summary">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Processed</span>
+          <span id="kpiTotal" class="kpi-value">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">P1 Critical</span>
+          <span id="kpiP1" class="kpi-value text-danger">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Urgent (P1 + P2)</span>
+          <span id="kpiUrgent" class="kpi-value text-warning">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Frustrated / Angry</span>
+          <span id="kpiNegative" class="kpi-value">0</span>
+        </div>
+      </section>
+
+      <section id="triage-section" class="intake-grid">
+        <article class="panel">
+          <h2>Single Ticket Classification</h2>
+          <p class="panel-desc">Paste a customer complaint to classify category, priority, sentiment, routing team, and drafted reply.</p>
+          <form id="singleTicketForm">
+            <label for="ticketText" class="field-label">Customer Complaint</label>
+            <textarea id="ticketText" rows="5" placeholder="Example: I ordered a burger combo 90 minutes ago and was charged twice on my Visa card. Nobody is answering the store phone!"></textarea>
+            <div class="form-actions">
+              <button id="submitTicketBtn" class="btn-primary" type="submit">Classify Ticket</button>
+              <span id="singleLoader" class="loader hidden">Analyzing with Gemini...</span>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <h2>Bulk CSV Upload</h2>
+          <p class="panel-desc">Upload a CSV file containing a <code>ticket_text</code> column (max 2 MB, up to 60 rows per batch).</p>
+          <form id="csvUploadForm">
+            <label for="csvFile" class="field-label">Select CSV File</label>
+            <input id="csvFile" type="file" accept=".csv" />
+            <div class="form-actions">
+              <button id="uploadCsvBtn" class="btn-primary" type="submit">Upload and Classify CSV</button>
+              <span id="csvLoader" class="loader hidden">Processing CSV batch...</span>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section id="analytics-section" class="charts-grid">
+        <article class="panel">
+          <h3>Tickets by Category</h3>
+          <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+        </article>
+        <article class="panel">
+          <h3>Tickets by Priority</h3>
+          <div class="chart-wrap"><canvas id="priorityChart"></canvas></div>
+        </article>
+        <article class="panel">
+          <h3>Customer Sentiment</h3>
+          <div class="chart-wrap"><canvas id="sentimentChart"></canvas></div>
+        </article>
+      </section>
+
+      <section id="queue-section" class="panel">
+        <div class="queue-header">
+          <div>
+            <h2>Processed Tickets</h2>
+            <p id="ticketCountText" class="panel-desc">0 tickets displayed</p>
+          </div>
+          <div class="filters">
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="All">All Categories</option>
+              <option value="Billing">Billing</option>
+              <option value="Refund">Refund</option>
+              <option value="Payment">Payment</option>
+              <option value="Delivery">Delivery</option>
+              <option value="Product Issue">Product Issue</option>
+              <option value="Account">Account</option>
+              <option value="Technical Support">Technical Support</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="priorityFilter" aria-label="Filter by priority">
+              <option value="All">All Priorities</option>
+              <option value="P1">P1 — Critical</option>
+              <option value="P2">P2 — High</option>
+              <option value="P3">P3 — Medium</option>
+              <option value="P4">P4 — Low</option>
+            </select>
+            <input id="searchInput" type="search" placeholder="Search tickets..." aria-label="Search tickets" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Complaint</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Sentiment</th>
+                <th>Assigned Team</th>
+                <th>Drafted Reply</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody">
+              <tr><td colspan="7" class="empty-cell">No tickets processed yet. Submit a ticket or upload a CSV to begin.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
